@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Item Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Item Management System</h1>
+
+    <!-- FORM -->
+
+    <form id="itemForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter Item Name"
+        >
+
+        <select id="item_type_id">
+
+            <option value="">
+                Select Item Type
+            </option>
+
+            <option value="1">
+                Electronics
+            </option>
+
+            <option value="2">
+                Furniture
+            </option>
+
+            <option value="3">
+                Clothing
+            </option>
+
+        </select>
+
+        <input
+            type="date"
+            id="purchase_date"
+        >
+
+        <label class="checkbox">
+
+            <input
+                type="checkbox"
+                id="stock_available"
+            >
+
+            In Stock
+
+        </label>
+
+        <button type="button" id="addToListBtn">
+            Add To Purchase
+        </button>
+
+    </form>
+
+    <!-- TEMP PURCHASE TABLE -->
+
+    <h2>Purchase Items</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+                <th>Type</th>
+                <th>Purchase Date</th>
+                <th>Stock</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="purchaseBody">
+
+        </tbody>
+
+    </table>
+
+    <button id="submitPurchaseBtn">
+        Submit Purchase
+    </button>
+
+    <!-- DATABASE TABLE -->
+
+    <h2>Stored Items</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Purchase Date</th>
+                <th>Stock</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tableBody">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
