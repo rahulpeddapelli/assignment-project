@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 
 const cors = require("cors");
@@ -6,15 +8,20 @@ const db = require("./db");
 
 const app = express();
 
+
 app.use(cors());
 
 app.use(express.json());
 
 app.use(express.static("public"));
 
-/* =========================
-   GET ITEMS
-========================= */
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+
+    console.log(`Server Running On Port ${PORT}`);
+
+});
 
 app.get("/items", (req, res) => {
 
@@ -55,9 +62,6 @@ app.get("/items", (req, res) => {
 
 });
 
-/* =========================
-   ADD MULTIPLE ITEMS
-========================= */
 
 app.post("/add-items", (req, res) => {
 
@@ -113,7 +117,7 @@ app.post("/add-items", (req, res) => {
 
     ]);
 
-    db.query(sql, [values], (err, result) => {
+    db.query(sql, [values], (err) => {
 
         if(err){
 
@@ -131,9 +135,6 @@ app.post("/add-items", (req, res) => {
 
 });
 
-/* =========================
-   DELETE ITEM
-========================= */
 
 app.delete("/delete-item/:id", (req, res) => {
 
@@ -160,9 +161,6 @@ app.delete("/delete-item/:id", (req, res) => {
 
 });
 
-/* =========================
-   UPDATE ITEM
-========================= */
 
 app.put("/update-item/:id", (req, res) => {
 
@@ -244,11 +242,5 @@ app.put("/update-item/:id", (req, res) => {
         }
 
     );
-
-});
-
-app.listen(5000, () => {
-
-    console.log("Server Running On Port 5000");
 
 });

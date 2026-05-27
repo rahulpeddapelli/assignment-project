@@ -16,9 +16,6 @@ let editId = null;
 
 let tempEditIndex = null;
 
-/* =========================
-   ADD TO PURCHASE
-========================= */
 
 addToListBtn.addEventListener("click", () => {
 
@@ -100,10 +97,6 @@ addToListBtn.addEventListener("click", () => {
 
 });
 
-/* =========================
-   RENDER TEMP TABLE
-========================= */
-
 function renderPurchaseTable(){
 
     purchaseBody.innerHTML = "";
@@ -152,9 +145,6 @@ function renderPurchaseTable(){
 
 }
 
-/* =========================
-   EDIT TEMP ITEM
-========================= */
 
 function editTempItem(index){
 
@@ -179,9 +169,6 @@ function editTempItem(index){
 
 }
 
-/* =========================
-   DELETE TEMP ITEM
-========================= */
 
 function deleteTempItem(index){
 
@@ -190,10 +177,6 @@ function deleteTempItem(index){
     renderPurchaseTable();
 
 }
-
-/* =========================
-   SUBMIT PURCHASE
-========================= */
 
 submitPurchaseBtn.addEventListener("click", async () => {
 
@@ -229,9 +212,6 @@ submitPurchaseBtn.addEventListener("click", async () => {
 
 });
 
-/* =========================
-   FETCH ITEMS
-========================= */
 
 async function fetchItems(){
 
@@ -296,10 +276,6 @@ async function fetchItems(){
 
 }
 
-/* =========================
-   DELETE DATABASE ITEM
-========================= */
-
 async function deleteItem(id){
 
     const response =
@@ -316,10 +292,6 @@ async function deleteItem(id){
     fetchItems();
 
 }
-
-/* =========================
-   EDIT DATABASE ITEM
-========================= */
 
 function editItem(
 
@@ -364,9 +336,7 @@ function editItem(
 
 }
 
-/* =========================
-   UPDATE DATABASE ITEM
-========================= */
+
 
 async function updateItem(id, item){
 
@@ -400,9 +370,5 @@ async function updateItem(id, item){
     fetchItems();
 
 }
-
-/* =========================
-   INITIAL LOAD
-========================= */
 
 fetchItems();
